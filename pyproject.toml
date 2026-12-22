@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=70.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tgdl"
+description = "Fast, resumable downloader for videos and files posted on Telegram (unofficial). Built for Termux."
+readme = "README.md"
+requires-python = ">=3.11"
+dynamic = ["version"]
+dependencies = [
+    "telethon>=1.46,<2",
+    "python-socks[asyncio]>=2.4",  # Telethon silently ignores the proxy setting without it
+    "rich>=13.7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[project.scripts]
+tgdl = "tgdl.cli:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "tgdl.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

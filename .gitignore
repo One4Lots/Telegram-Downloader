@@ -1,0 +1,17 @@
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# Never commit credentials or logins
+*.session
+*.session-journal
+config.json
+
+# tgdl runtime state, if TGDL_HOME ever points into the checkout
+/account
+/history.db*
+/tgdl.log*
+.tgdl/
